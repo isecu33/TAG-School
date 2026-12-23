@@ -25,6 +25,9 @@ while IFS= read -r -d '' f; do
   node --check "$f" || fail "node --check $f"
 done < <(find demo-web/src demo-web/tools -type f \( -name '*.js' -o -name '*.mjs' \) -print0; printf '%s\0' demo-web/build.mjs)
 
+step "tests unitarios (eval.js)"
+node --test demo-web/tools/eval.test.mjs >/dev/null || fail "tests unitarios"
+
 step "dist al día"
 git diff --exit-code -- demo-web/dist/tag-school-demo.html >/dev/null \
   || fail "dist desfasado: ejecuta \`node demo-web/build.mjs\` y commitea"
